@@ -1,0 +1,43 @@
+AssetBook / asset-tracker configuration notes
+
+Created for manual review. This file intentionally does NOT include secrets such as:
+- GitHub Personal Access Token
+- local AES encryption password
+- decrypted asset records
+
+Deployment repository:
+- https://github.com/Mistsink/asset-tracker
+- GitHub Pages: https://mistsink.github.io/asset-tracker/
+
+Sync data repository:
+- This is configured by the user inside the web page.
+- Recommended: create a separate private GitHub repository for sync data.
+- The sync file stored in that repository is: assetbook-data.enc
+
+Local browser storage keys used by the app:
+- ab_enc_local: encrypted local data payload
+- ab_has_pw: whether an encryption password has been configured
+- ab_gh_token: GitHub Personal Access Token, stored locally in browser localStorage
+- ab_gh_owner: GitHub username / repository owner
+- ab_gh_repo: GitHub repository name for sync data
+- ab_last_synced: last sync timestamp
+
+Crypto and persistence parameters:
+- Data encryption: AES-GCM, 256-bit
+- Key derivation: PBKDF2 + SHA-256
+- PBKDF2 iterations: 200000
+- Remember-password validity: 30 days
+- Default data location without GitHub sync: browser localStorage only
+- GitHub sync behavior: encrypted payload is pushed to assetbook-data.enc via GitHub API
+
+How to manually inspect non-secret local config in your own browser:
+1. Open https://mistsink.github.io/asset-tracker/
+2. Open DevTools Console.
+3. Run:
+
+localStorage.getItem('ab_gh_owner')
+localStorage.getItem('ab_gh_repo')
+localStorage.getItem('ab_last_synced')
+
+Sensitive values are intentionally omitted from this file. If you need to rotate credentials,
+create a new GitHub Personal Access Token and update it in the app settings.
